@@ -30,7 +30,24 @@ document.querySelectorAll('form[action^="https://formspree.io/"]').forEach((form
             }
 
             if (!response.ok) {
-                throw new Error("The form service couldn't accept your submission. Please try again.");
+                const responseBody = await response.text();
+                let errorMessage;
+
+                try {
+                    const data = JSON.parse(responseBody);
+                    if (Array.isArray(data.errors) && data.errors.length > 0) {
+                        errorMessage = data.errors
+                            .map((item) => item.message)
+                            .filter((message) => typeof message === "string")
+                            .join(" ");
+                    } else if (typeof data.message === "string") {
+                        errorMessage = data.message;
+                    }
+                } catch {
+                    // Use the HTTP status below when the service doesn't return JSON.
+                }
+
+                throw new Error(errorMessage || `Form service returned HTTP ${response.status}.`);
             }
 
             form.reset();
