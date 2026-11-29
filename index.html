@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enjoy fresh, thoughtfully prepared food at MyRestaurant.">
+    <meta property="og:title" content="MyRestaurant | Fresh, Delicious Dining">
+    <meta property="og:description" content="Explore the menu, request a table, and plan a visit to MyRestaurant.">
+    <meta property="og:type" content="website">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
     <title>MyRestaurant | Fresh, Delicious Dining</title>
@@ -13,13 +16,19 @@
 <body>
     <header class="site-header">
         <a class="brand" href="#home">MyRestaurant</a>
-        <nav class="navbar" aria-label="Main navigation">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+            <span>Menu</span>
+        </button>
+        <nav class="navbar" id="main-navigation" aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#menu">Menu</a>
             <a href="#services">Services</a>
             <a href="#reservation">Reservation</a>
+            <a href="#visit">Visit</a>
             <a href="#response">Feedback</a>
+            <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -30,6 +39,7 @@
                 <p class="eyebrow">Good food, good company</p>
                 <h1>Welcome to MyRestaurant</h1>
                 <p>Experience fresh ingredients, thoughtful cooking, and a warm welcome every time.</p>
+                <p>Settle in for comforting favourites, chef-inspired dishes, and a chance to slow down and enjoy good company. Whether you're planning a relaxed meal or a special get-together, there's a place for you at our table.</p>
                 <a class="button" href="#reservation">Reserve a table</a>
             </div>
         </section>
@@ -38,12 +48,15 @@
             <p class="eyebrow">Our story</p>
             <h2>About Us</h2>
             <p>At MyRestaurant, we believe memorable meals start with quality ingredients and are made even better when shared. Our team is here to make every visit feel special.</p>
+            <p>Our menu brings together familiar favourites and dishes inspired by flavours from around the world. We want every meal to feel inviting, with thoughtful cooking and something new to discover along the way.</p>
+            <p>From an everyday lunch to a celebration with family and friends, we hope to make it easy to settle in, enjoy the moment, and leave already looking forward to your next visit.</p>
         </section>
 
         <section id="menu" class="section menu">
             <p class="eyebrow">Made fresh for you</p>
             <h2>Explore Our Menu</h2>
             <p class="menu-intro">Choose a category to see some of our guest favorites.</p>
+            <p class="menu-pricing-note">Illustrative sample prices in KSh only. Please confirm and replace these with your restaurant's actual prices before publishing.</p>
             <ul class="menu-list">
                 <li>
                     <details class="menu-category menu-category--appetizers">
@@ -52,10 +65,10 @@
                             <span class="category-hint">Start with something delicious</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Bruschetta</span><span>Toasted bread with tomato, basil, and olive oil</span></li>
-                            <li><span>Crispy calamari</span><span>Lightly fried and served with lemon</span></li>
-                            <li><span>Garlic bread</span><span>Warm bread with garlic butter and herbs</span></li>
-                            <li><span>Soup of the day</span><span>Ask us what the kitchen is preparing</span></li>
+                            <li><span>Bruschetta</span><span>Toasted bread with tomato, basil, and olive oil</span><span class="dish-price">KSh 750</span></li>
+                            <li><span>Crispy calamari</span><span>Lightly fried and served with lemon</span><span class="dish-price">KSh 1,250</span></li>
+                            <li><span>Garlic bread</span><span>Warm bread with garlic butter and herbs</span><span class="dish-price">KSh 550</span></li>
+                            <li><span>Soup of the day</span><span>Ask us what the kitchen is preparing</span><span class="dish-price">KSh 650</span></li>
                         </ul>
                     </details>
                 </li>
@@ -66,10 +79,10 @@
                             <span class="category-hint">Seasonal favorites and classics</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Roast chicken</span><span>Herb-roasted chicken with seasonal vegetables</span></li>
-                            <li><span>Grilled salmon</span><span>Served with lemon and your choice of sides</span></li>
-                            <li><span>Garden pasta</span><span>Pasta tossed with vegetables and fresh herbs</span></li>
-                            <li><span>Vegetable risotto</span><span>Creamy rice with seasonal vegetables</span></li>
+                            <li><span>Roast chicken</span><span>Herb-roasted chicken with seasonal vegetables</span><span class="dish-price">KSh 1,550</span></li>
+                            <li><span>Grilled salmon</span><span>Served with lemon and your choice of sides</span><span class="dish-price">KSh 2,300</span></li>
+                            <li><span>Garden pasta</span><span>Pasta tossed with vegetables and fresh herbs</span><span class="dish-price">KSh 1,350</span></li>
+                            <li><span>Vegetable risotto</span><span>Creamy rice with seasonal vegetables</span><span class="dish-price">KSh 1,450</span></li>
                         </ul>
                     </details>
                 </li>
@@ -80,10 +93,10 @@
                             <span class="category-hint">A sweet finish to your meal</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Chocolate cake</span><span>Rich chocolate cake, served by the slice</span></li>
-                            <li><span>Classic cheesecake</span><span>Creamy cheesecake with a crumb crust</span></li>
-                            <li><span>Seasonal fruit plate</span><span>A fresh selection of seasonal fruit</span></li>
-                            <li><span>Ice cream</span><span>Ask about today's available flavors</span></li>
+                            <li><span>Chocolate cake</span><span>Rich chocolate cake, served by the slice</span><span class="dish-price">KSh 650</span></li>
+                            <li><span>Classic cheesecake</span><span>Creamy cheesecake with a crumb crust</span><span class="dish-price">KSh 700</span></li>
+                            <li><span>Seasonal fruit plate</span><span>A fresh selection of seasonal fruit</span><span class="dish-price">KSh 550</span></li>
+                            <li><span>Ice cream</span><span>Ask about today's available flavors</span><span class="dish-price">KSh 450</span></li>
                         </ul>
                     </details>
                 </li>
@@ -94,17 +107,18 @@
                             <span class="category-hint">Drinks to complement every dish</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Fresh lemonade</span><span>House lemonade served chilled</span></li>
-                            <li><span>Still or sparkling water</span><span>Choose your preferred water</span></li>
-                            <li><span>Coffee and tea</span><span>A selection of hot drinks</span></li>
-                            <li><span>Soft drinks</span><span>Ask your server for available options</span></li>
+                            <li><span>Fresh lemonade</span><span>House lemonade served chilled</span><span class="dish-price">KSh 400</span></li>
+                            <li><span>Still or sparkling water</span><span>Choose your preferred water</span><span class="dish-price">KSh 300</span></li>
+                            <li><span>Coffee and tea</span><span>A selection of hot drinks</span><span class="dish-price">KSh 350</span></li>
+                            <li><span>Soft drinks</span><span>Ask your server for available options</span><span class="dish-price">KSh 300</span></li>
                         </ul>
                     </details>
                 </li>
             </ul>
+            <button class="button print-menu" id="print-menu" type="button">Print menu</button>
         </section>
 
-        <section class="section specials">
+        <section class="section specials" id="specials">
             <p class="eyebrow">A little something special</p>
             <h2>Chef's Specials</h2>
             <p>Discover our chef's special creations, prepared with fresh ingredients and inspired by the season.</p>
@@ -113,23 +127,28 @@
                     <span class="special-cuisine">Italian</span>
                     <h3>Truffle Mushroom Risotto</h3>
                     <p>Creamy arborio rice with wild mushrooms, parmesan, and truffle oil.</p>
+                    <span class="special-price">Sample: KSh 1,850</span>
                 </article>
                 <article class="special-card">
                     <span class="special-cuisine">Japanese</span>
                     <h3>Teriyaki Salmon Bowl</h3>
                     <p>Grilled salmon over jasmine rice with sesame greens and citrus glaze.</p>
+                    <span class="special-price">Sample: KSh 2,300</span>
                 </article>
                 <article class="special-card">
                     <span class="special-cuisine">Mediterranean</span>
                     <h3>Herb Chicken Skillet</h3>
                     <p>Charred chicken with olives, tomatoes, lemon, and fresh rosemary.</p>
+                    <span class="special-price">Sample: KSh 1,750</span>
                 </article>
                 <article class="special-card">
                     <span class="special-cuisine">Kenyan</span>
                     <h3>Nyama Choma Platter</h3>
                     <p>Grilled meats, ugali, kachumbari, and a rich house sauce.</p>
+                    <span class="special-price">Sample: KSh 2,100</span>
                 </article>
             </div>
+            <p class="menu-pricing-note">Chef's special prices are illustrative samples too; please confirm actual prices before publishing.</p>
         </section>
 
         <section id="services" class="section services">
@@ -213,6 +232,30 @@
             </form>
         </section>
 
+        <section id="visit" class="section visit">
+            <p class="eyebrow">Plan your visit</p>
+            <h2>Find Us</h2>
+            <div class="visit-grid">
+                <article class="visit-card">
+                    <h3>Address (sample)</h3>
+                    <address>123 Sample Street, Nairobi, Kenya</address>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=123+Sample+Street%2C+Nairobi%2C+Kenya" target="_blank" rel="noopener noreferrer">Directions to demo address</a>
+                </article>
+                <article class="visit-card">
+                    <h3>Opening hours (sample)</h3>
+                    <dl class="hours-list">
+                        <div><dt>Monday-Friday</dt><dd>9:00 AM-9:00 PM</dd></div>
+                        <div><dt>Saturday-Sunday</dt><dd>10:00 AM-10:00 PM</dd></div>
+                    </dl>
+                </article>
+                <article class="visit-card">
+                    <h3>Call us</h3>
+                    <p>Questions about your visit? Give us a call.</p>
+                    <a class="button" href="tel:+254790862416">Call 0790 862 416</a>
+                </article>
+            </div>
+        </section>
+
         <section id="response" class="section-response">
             <p class="eyebrow">Help us do better</p>
             <h2>Share Your Experience</h2>
@@ -267,6 +310,29 @@
                 <button class="button" type="submit">Send feedback</button>
             </form>
         </section>
+
+        <section id="faq" class="section faq">
+            <p class="eyebrow">Good to know</p>
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>How do I request a reservation?</summary>
+                    <p>Complete the reservation form with your contact details, preferred date and time, party size, and table option.</p>
+                </details>
+                <details>
+                    <summary>What are the table options and prices?</summary>
+                    <p>The form currently lists Normal at KSh 1,000, Classic at KSh 2,500, and VIP at KSh 3,500. Please confirm the final price with the restaurant when arranging your visit.</p>
+                </details>
+                <details>
+                    <summary>Can you accommodate food allergies or dietary needs?</summary>
+                    <p>Dietary and allergen details are not listed on this page. Please contact the restaurant before ordering so the team can advise you.</p>
+                </details>
+                <details>
+                    <summary>How can I share feedback?</summary>
+                    <p>Use the feedback form on this page to rate your experience and leave a comment.</p>
+                </details>
+            </div>
+        </section>
     </main>
 
     <footer id="contact" class="site-footer">
@@ -274,6 +340,11 @@
         <p>We look forward to welcoming you.</p>
         <a href="mailto:bruce2005510@gmail.com">bruce2005510@gmail.com</a> |
         <a href="tel:+254790862416">contact us at 0790862416</a>
+        <details class="privacy-notice" id="privacy">
+            <summary>Privacy notice (demo)</summary>
+            <p>This sample notice reflects the current form setup: reservation and feedback details are submitted to Formspree. Replace it with a complete policy describing data use, storage, and retention before publishing. Do not submit sensitive information through these forms.</p>
+        </details>
+        <p class="back-to-top"><a href="#home">Back to top</a></p>
         <p class="copyright">&copy; 2026 MyRestaurant</p>
     </footer>
 
@@ -287,5 +358,7 @@
     </dialog>
 
     <script src="forms.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="print-menu.js" defer></script>
 </body>
 </html>

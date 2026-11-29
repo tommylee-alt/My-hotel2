@@ -34,9 +34,7 @@ body::before {
     position: fixed;
     z-index: -1;
     inset: 0;
-    background:
-        linear-gradient(rgb(243 238 230 / 58%), rgb(243 238 230 / 58%)),
-        url("images/chef-special.jpg") center / cover no-repeat;
+    background: var(--color-surface);
     content: "";
     pointer-events: none;
 }
@@ -70,6 +68,40 @@ a:focus-visible {
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--color-accent-dark);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-paper);
+}
+
+.menu-toggle-icon {
+    width: 1rem;
+    height: 0.75rem;
+    background: linear-gradient(
+        to bottom,
+        currentColor 0 2px,
+        transparent 2px 5px,
+        currentColor 5px 7px,
+        transparent 7px 10px,
+        currentColor 10px 12px
+    );
 }
 
 .navbar {
@@ -265,6 +297,73 @@ main {
     margin-top: 1.75rem;
 }
 
+.print-menu {
+    margin-top: 1.5rem;
+}
+
+.visit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    max-width: 64rem;
+    margin: 1.75rem auto 0;
+    gap: 1rem;
+    text-align: left;
+}
+
+.visit-card {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid #e6ddd1;
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    box-shadow: 0 8px 24px rgb(41 37 31 / 8%);
+}
+
+.visit-card h3 {
+    margin: 0 0 0.75rem;
+}
+
+.visit-card address {
+    margin-bottom: 0.75rem;
+    color: var(--color-muted);
+    font-style: normal;
+}
+
+.visit-card > p {
+    margin: 0 0 0.75rem;
+    color: var(--color-muted);
+}
+
+.hours-list {
+    margin: 0;
+}
+
+.hours-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #eee6dc;
+}
+
+.hours-list > div:last-child {
+    border-bottom: 0;
+}
+
+.hours-list dt {
+    font-weight: 700;
+}
+
+.hours-list dd {
+    margin: 0;
+    color: var(--color-muted);
+    text-align: right;
+}
+
+.visit-card .button {
+    width: 100%;
+}
+
 .menu {
     background:
         linear-gradient(rgb(243 238 230 / 92%), rgb(243 238 230 / 94%)),
@@ -273,6 +372,13 @@ main {
 
 .menu > .menu-intro {
     margin: 0.5rem auto 0;
+}
+
+.menu-pricing-note {
+    max-width: 46rem;
+    margin: 0.65rem auto 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
 }
 
 .menu-list {
@@ -406,6 +512,8 @@ main {
 
 .dish-list li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     padding-top: 0.65rem;
     gap: 0.1rem;
     border-top: 1px solid #eee6dc;
@@ -415,9 +523,18 @@ main {
     font-weight: 700;
 }
 
-.dish-list li span:last-child {
+.dish-list li span:nth-child(2) {
     color: var(--color-muted);
     font-size: 0.9rem;
+}
+
+.dish-list li .dish-price {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .menu-category[open] .dish-list {
@@ -502,6 +619,48 @@ main {
     margin: 0;
     color: rgb(255 255 255 / 86%);
     font-size: 0.96rem;
+}
+
+.special-price {
+    align-self: end;
+    color: #ffd7af;
+    font-weight: 700;
+}
+
+.faq-list {
+    display: grid;
+    max-width: 54rem;
+    margin: 1.75rem auto 0;
+    gap: 0.75rem;
+    text-align: left;
+}
+
+.faq-list details {
+    overflow: hidden;
+    border: 1px solid #e6ddd1;
+    border-radius: 0.6rem;
+    background: var(--color-paper);
+}
+
+.faq-list summary {
+    padding: 1rem 1.25rem;
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faq-list summary:focus-visible {
+    outline-offset: -3px;
+}
+
+.faq-list details[open] summary {
+    border-bottom: 1px solid #e6ddd1;
+}
+
+.faq-list details p {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    color: var(--color-muted);
 }
 
 .reservation {
@@ -875,6 +1034,31 @@ main {
     font-size: 0.85rem;
 }
 
+.site-footer .back-to-top {
+    margin-top: 1.25rem;
+}
+
+.privacy-notice {
+    max-width: 46rem;
+    margin: 1.5rem auto 0;
+    color: #e0d8cf;
+    text-align: left;
+}
+
+.privacy-notice summary {
+    width: fit-content;
+    color: #f0b18e;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.privacy-notice p {
+    margin: 0.75rem 0 0;
+    color: #e0d8cf;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 900px) {
     :root {
         --anchor-offset: 9rem;
@@ -883,19 +1067,37 @@ main {
 
 @media (max-width: 600px) {
     :root {
-        --anchor-offset: 11.5rem;
+        --anchor-offset: 6rem;
     }
 
     .site-header {
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 0.85rem 1rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.65rem;
+        padding: 0.7rem 1rem;
+    }
+
+    .site-header.has-menu-toggle .menu-toggle {
+        display: inline-flex;
     }
 
     .navbar {
         width: 100%;
         justify-content: center;
         gap: 0.25rem;
+    }
+
+    .site-header.has-menu-toggle:not(.is-nav-open) .navbar {
+        display: none;
+    }
+
+    .site-header.has-menu-toggle.is-nav-open .navbar {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: stretch;
+        padding-top: 0.4rem;
+        border-top: 1px solid rgb(41 37 31 / 14%);
     }
 
     .navbar a {
@@ -987,7 +1189,129 @@ main {
     html {
         scroll-behavior: auto;
     }
+}
 
+@media print {
+        @page {
+            margin: 14mm;
+        }
+
+        body::before,
+        body > header,
+        body > footer,
+        body > dialog,
+        main > section:not(#menu):not(#specials) {
+            display: none !important;
+        }
+
+        body > main {
+            width: 100%;
+            margin: 0;
+        }
+
+        #menu {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: white;
+            box-shadow: none;
+            color: black;
+        }
+
+        #menu h2 {
+            border: 0;
+            background: white;
+            color: black;
+        }
+
+        #menu .menu-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 1rem 0;
+        }
+
+        #menu .menu-list > li {
+            box-shadow: none;
+        }
+
+        #menu .menu-category {
+            overflow: visible;
+            min-height: 0;
+            background: white;
+        }
+
+        #menu .menu-category::before {
+            display: none;
+        }
+
+        #menu .menu-category summary {
+            min-height: 0;
+            padding: 0.4rem 0;
+            color: black;
+        }
+
+        #menu .menu-category summary::after,
+        #menu .category-hint,
+        #menu .print-menu {
+            display: none;
+        }
+
+        #menu .menu-category:not([open]) > .dish-list,
+        #menu .dish-list {
+            display: grid !important;
+            padding: 0 0 0.75rem;
+            animation: none;
+            background: white;
+        }
+
+        #menu .menu-pricing-note {
+            color: #333;
+        }
+
+    #specials {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        border: 0;
+        background: white;
+        box-shadow: none;
+        color: black;
+    }
+
+    #specials .eyebrow,
+    #specials > p,
+    #specials .special-card h3,
+    #specials .special-card p,
+    #specials .special-price {
+        color: black;
+    }
+
+    #specials h2 {
+        border: 0;
+        background: white;
+        color: black;
+    }
+
+    #specials .specials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0;
+    }
+
+    #specials .special-card {
+        min-height: 0;
+        padding: 0.75rem 0;
+        border: 0;
+        background: white;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    #specials .special-cuisine {
+        padding: 0;
+        background: none;
+        color: black;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
