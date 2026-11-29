@@ -22,6 +22,7 @@ body {
     color: var(--color-ink);
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 a {
@@ -65,7 +66,7 @@ a {
 
 .hero {
     display: grid;
-    min-height: 27rem;
+    min-height: clamp(27rem, 70vh, 42rem);
     place-items: center;
     padding: 5rem 1.5rem;
     background:
@@ -112,6 +113,7 @@ a {
 .section {
     padding: 4rem clamp(1.25rem, 8vw, 7rem);
     text-align: center;
+    scroll-margin-top: 1rem;
 }
 
 .section h2,
@@ -125,6 +127,63 @@ a {
     max-width: 42rem;
     margin: 0 auto;
     color: var(--color-muted);
+}
+
+.section > p.form-note,
+.section-response > p.form-note {
+    max-width: 42rem;
+    margin: 0.75rem auto 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.services-intro {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    max-width: 62rem;
+    margin: 2rem auto 0;
+    gap: 1rem;
+    text-align: left;
+}
+
+.service-card {
+    padding: 1.5rem;
+    border: 1px solid #e6ddd1;
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    box-shadow: 0 8px 24px rgb(41 37 31 / 8%);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgb(41 37 31 / 14%);
+}
+
+.service-number {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.service-card h3 {
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.service-card p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.services > .button {
+    margin-top: 1.75rem;
 }
 
 .menu {
@@ -519,6 +578,7 @@ a {
     padding: 4rem clamp(1.25rem, 8vw, 7rem);
     background: var(--color-surface);
     text-align: center;
+    scroll-margin-top: 1rem;
 }
 
 .section-response h2 {
