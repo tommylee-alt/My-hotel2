@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enjoy fresh, thoughtfully prepared food at MyRestaurant.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
     <title>MyRestaurant | Fresh, Delicious Dining</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="restourant.css">
@@ -277,5 +277,15 @@
         <p class="copyright">&copy; 2026 MyRestaurant</p>
     </footer>
 
+    <dialog class="submission-dialog" id="submission-dialog" aria-labelledby="submission-title" aria-describedby="submission-message">
+        <div class="submission-dialog-content">
+            <p class="eyebrow">MyRestaurant</p>
+            <h2 id="submission-title">Thank you!</h2>
+            <p id="submission-message" role="status" aria-live="polite"></p>
+            <button class="button" id="submission-close" type="button" autofocus>Close</button>
+        </div>
+    </dialog>
+
+    <script src="forms.js" defer></script>
 </body>
 </html>
