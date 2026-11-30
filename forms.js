@@ -64,5 +64,13 @@ document.querySelectorAll('form[action^="https://formspree.io/"]').forEach((form
             form.removeAttribute("aria-busy");
             submissionDialog.showModal();
         }
+        const dateInput = document.querySelector("#date");
+
+if (dateInput) {
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60_000);
+
+    dateInput.min = localDate.toISOString().split("T")[0];
+}
     });
 });
