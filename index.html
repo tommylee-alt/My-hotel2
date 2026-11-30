@@ -187,7 +187,7 @@
             <p class="eyebrow">We saved you a seat</p>
             <h2>Make a Reservation</h2>
             <p class="form-note">Send your reservation request directly to the restaurant using our online form.</p>
-            <form class="reservation-form" action="https://formspree.io/f/mwllnneq" method="post">
+           <form class="response-form" action="https://formspree.io/f/your-feedback-form-id" method="post">
                 <input type="hidden" name="_subject" value="New restaurant reservation">
                 <div class="form-field">
                     <label for="name">Name</label>
@@ -207,11 +207,29 @@
                 </div>
                 <div class="form-field">
                     <label for="guests">Number of guests</label>
-                    <input type="number" id="guests" name="guests" min="1" value="2" required>
+                    <input
+    type="number"
+    id="guests"
+    name="guests"
+    min="1"
+    max="20"
+    value="2"
+    inputmode="numeric"
+    required
+>
                 </div>
                 <div class="form-field">
                     <label for="phone-number">Phone Number</label>
-                    <input type="tel" id="phone-number" name="phone-number" autocomplete="tel" required placeholder="0780276514">
+                  <input
+    type="tel"
+    id="phone-number"
+    name="phone"
+    autocomplete="tel"
+    inputmode="tel"
+    pattern="[0-9+() -]{7,20}"
+    required
+    placeholder="+254 790 862 416"
+>
                 </div>
                 <fieldset class="table-options form-field--full">
                     <legend>Choose your table</legend>
