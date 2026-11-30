@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; font-src 'self'; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'self'">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enjoy fresh, thoughtfully prepared food at MyRestaurant.">
@@ -8,6 +10,11 @@
     <meta property="og:description" content="Explore the menu, request a table, and plan a visit to MyRestaurant.">
     <meta property="og:type" content="website">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://your-domain.example/">
+<meta property="og:url" content="https://your-domain.example/">
+<meta property="og:image" content="https://your-domain.example/images/restaurant-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
     <title>MyRestaurant | Fresh, Delicious Dining</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -192,7 +199,7 @@
                 </div>
                 <div class="form-field">
                     <label for="date">Date</label>
-                    <input type="date" id="date" name="date" required>
+                   <input type="date" id="date" name="date" required min="">
                 </div>
                 <div class="form-field">
                     <label for="time">Time</label>
