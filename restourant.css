@@ -86,11 +86,29 @@ a:focus-visible {
 }
 
 .brand {
-    color: var(--color-accent);
-    font-size: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
     font-weight: 700;
+    letter-spacing: -0.035em;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.brand-icon {
+    display: block;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgb(41 37 31 / 18%);
+}
+
+.brand-name span {
+    color: var(--color-accent);
 }
 
 .menu-toggle {
@@ -348,6 +366,7 @@ main {
     border-radius: 0.75rem;
     background: var(--color-paper);
     box-shadow: 0 8px 24px rgb(41 37 31 / 8%);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .visit-card h3 {
@@ -370,9 +389,8 @@ main {
 }
 
 .hours-list > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
+    display: grid;
+    gap: 0.1rem;
     padding: 0.45rem 0;
     border-bottom: 1px solid #eee6dc;
 }
@@ -383,12 +401,13 @@ main {
 
 .hours-list dt {
     font-weight: 700;
+    font-size: 0.9rem;
 }
 
 .hours-list dd {
     margin: 0;
     color: var(--color-muted);
-    text-align: right;
+    font-size: 0.9rem;
 }
 
 .visit-card .button {
@@ -547,24 +566,38 @@ main {
 
 .dish-list li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
     align-items: start;
     padding-top: 0.65rem;
-    gap: 0.1rem;
+    gap: 0.2rem 0.75rem;
     border-top: 1px solid #eee6dc;
 }
 
-.dish-list li span:first-child {
+.dish-list li .dish-image {
+    width: 4.5rem;
+    height: 4rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    border-radius: 0.45rem;
+    object-fit: cover;
+}
+
+.dish-list li .dish-name {
+    grid-column: 2;
+    grid-row: 1;
     font-weight: 700;
 }
 
-.dish-list li span:nth-child(2) {
+.dish-list li .dish-description {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 2;
     color: var(--color-muted);
     font-size: 0.95rem;
 }
 
 .dish-list li .dish-price {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
     color: var(--color-accent);
     font-size: 1rem;
@@ -657,6 +690,14 @@ main {
     margin: 0;
     color: rgb(255 255 255 / 86%);
     font-size: 1rem;
+}
+
+.special-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.5rem;
+    object-fit: cover;
 }
 
 .special-price {
@@ -937,6 +978,13 @@ main {
     color: var(--color-accent);
 }
 
+.rating-options:has(input[value="2"]:checked) label:nth-child(-n + 2),
+.rating-options:has(input[value="3"]:checked) label:nth-child(-n + 3),
+.rating-options:has(input[value="4"]:checked) label:nth-child(-n + 4),
+.rating-options:has(input[value="5"]:checked) label:nth-child(-n + 5) {
+    color: var(--color-accent);
+}
+
 .rating-options input:focus-visible + span[aria-hidden="true"] {
     border-radius: 0.15rem;
     outline: 2px solid var(--color-accent);
@@ -1091,9 +1139,51 @@ main {
     font-size: 0.95rem;
 }
 
+@media (min-width: 601px) and (max-width: 1200px) {
+    :root {
+        --anchor-offset: 6rem;
+    }
+
+    .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.65rem;
+        padding: 0.7rem clamp(1rem, 3vw, 2rem);
+    }
+
+    .site-header.has-menu-toggle .menu-toggle {
+        display: inline-flex;
+    }
+
+    .navbar {
+        width: 100%;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .site-header.has-menu-toggle:not(.is-nav-open) .navbar {
+        display: none;
+    }
+
+    .site-header.has-menu-toggle.is-nav-open .navbar {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-content: stretch;
+        padding-top: 0.4rem;
+        border-top: 1px solid rgb(41 37 31 / 14%);
+    }
+
+    .navbar a {
+        padding: 0.45rem 0.6rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+}
+
 @media (max-width: 900px) {
     :root {
-        --anchor-offset: 10rem;
+        --anchor-offset: 6rem;
     }
 
     .services-grid,
@@ -1109,7 +1199,7 @@ main {
 
 @media (min-width: 601px) and (max-width: 760px) {
     :root {
-        --anchor-offset: 11rem;
+        --anchor-offset: 6rem;
     }
 }
 
@@ -1153,6 +1243,25 @@ main {
         font-size: 1rem;
     }
 
+    .reservation-form,
+    .response-form {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-form .button,
+    .response-form .button {
+        justify-self: stretch;
+        text-align: center;
+    }
+
+    .comment-field {
+        grid-column: auto;
+    }
+
+    .reservation-form {
+        padding: 1rem;
+    }
+
     .hero {
         margin-top: 1rem;
     }
@@ -1164,6 +1273,23 @@ main {
         grid-template-columns: 1fr;
     }
 
+    .dish-list li {
+        grid-template-columns: 3.75rem minmax(0, 1fr);
+        column-gap: 0.65rem;
+    }
+
+    .dish-list li .dish-image {
+        width: 3.75rem;
+        height: 3.5rem;
+    }
+
+    .dish-list li .dish-price {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+        margin-top: 0.1rem;
+    }
+
     .table-options-grid {
         grid-template-columns: 1fr;
     }
@@ -1171,6 +1297,51 @@ main {
     .services-grid > :last-child:nth-child(odd),
     .visit-grid > :last-child:nth-child(odd) {
         grid-column: auto;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header {
+        gap: 0.5rem;
+        padding: 0.7rem 0.75rem;
+    }
+
+    .brand {
+        gap: 0.45rem;
+        font-size: 1.2rem;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .menu-toggle {
+        gap: 0.4rem;
+        padding: 0.45rem 0.55rem;
+        font-size: 0.9rem;
+    }
+
+    .response-form {
+        padding: 0.75rem;
+    }
+
+    .rating-options {
+        gap: 0.1rem;
+    }
+
+    .dish-list li {
+        grid-template-columns: 3.25rem minmax(0, 1fr);
+        column-gap: 0.5rem;
+    }
+
+    .dish-list li .dish-image {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+
+    .dish-list li .dish-price {
+        font-size: 0.9rem;
     }
 }
 
@@ -1184,6 +1355,13 @@ main {
 
     .service-card:hover {
         transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgb(41 37 31 / 14%);
+    }
+
+    .visit-card:hover,
+    .visit-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--color-accent);
         box-shadow: 0 12px 28px rgb(41 37 31 / 14%);
     }
 
@@ -1211,27 +1389,6 @@ main {
     .button:hover {
         transform: translateY(-2px);
         background: var(--color-accent-dark);
-    }
-}
-
-@media (max-width: 520px) {
-    .reservation-form,
-    .response-form {
-        grid-template-columns: 1fr;
-    }
-
-    .reservation-form .button,
-    .response-form .button {
-        justify-self: stretch;
-        text-align: center;
-    }
-
-    .comment-field {
-        grid-column: auto;
-    }
-
-    .reservation-form {
-        padding: 1rem;
     }
 }
 

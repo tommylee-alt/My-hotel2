@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; font-src 'self'; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'self'">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Enjoy fresh, thoughtfully prepared food at MyRestaurant.">
@@ -10,11 +8,6 @@
     <meta property="og:description" content="Explore the menu, request a table, and plan a visit to MyRestaurant.">
     <meta property="og:type" content="website">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="canonical" href="https://your-domain.example/">
-<meta property="og:url" content="https://your-domain.example/">
-<meta property="og:image" content="https://your-domain.example/images/restaurant-share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
     <title>MyRestaurant | Fresh, Delicious Dining</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -23,7 +16,10 @@
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-        <a class="brand" href="#home">MyRestaurant</a>
+        <a class="brand" href="#home" aria-label="MyRestaurant home">
+            <img class="brand-icon" src="favicon.svg" alt="">
+            <span class="brand-name">My<span>Restaurant</span></span>
+        </a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">
             <span class="menu-toggle-icon" aria-hidden="true"></span>
             <span>Menu</span>
@@ -63,62 +59,62 @@
         <section id="menu" class="section menu">
             <p class="eyebrow">Made fresh for you</p>
             <h2>Explore Our Menu</h2>
-            <p class="menu-intro">Choose a category to see some of our guest favorites.</p>
+            <p class="menu-intro">Explore the menu and discover something delicious.</p>
             
             <ul class="menu-list">
                 <li>
-                    <details class="menu-category menu-category--appetizers">
+                    <details class="menu-category menu-category--appetizers" open>
                         <summary>
                             <span class="category-name">Appetizers</span>
                             <span class="category-hint">Start with something delicious</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Bruschetta</span><span>Toasted bread with tomato, basil, and olive oil</span><span class="dish-price">KSh 750</span></li>
-                            <li><span>Crispy calamari</span><span>Lightly fried and served with lemon</span><span class="dish-price">KSh 1,250</span></li>
-                            <li><span>Garlic bread</span><span>Warm bread with garlic butter and herbs</span><span class="dish-price">KSh 550</span></li>
-                            <li><span>Soup of the day</span><span>Ask us what the kitchen is preparing</span><span class="dish-price">KSh 650</span></li>
+                            <li><img class="dish-image" src="images/bruschetta.jpg" alt="Toasted bruschetta topped with tomato and fresh herbs" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Bruschetta</span><span class="dish-description">Toasted bread with tomato, basil, and olive oil</span><span class="dish-price">KSh 750</span></li>
+                            <li><img class="dish-image" src="images/calamari.jpg" alt="Crispy calamari with lime and dipping sauce" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Crispy calamari</span><span class="dish-description">Lightly fried and served with lemon</span><span class="dish-price">KSh 1,250</span></li>
+                            <li><img class="dish-image" src="images/garlic-bread.jpg" alt="Golden garlic bread slices topped with herbs" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Garlic bread</span><span class="dish-description">Warm bread with garlic butter and herbs</span><span class="dish-price">KSh 550</span></li>
+                            <li><img class="dish-image" src="images/soup-of-day.jpg" alt="A bowl of tomato soup garnished with fresh basil" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Soup of the day</span><span class="dish-description">Ask us what the kitchen is preparing</span><span class="dish-price">KSh 650</span></li>
                         </ul>
                     </details>
                 </li>
                 <li>
-                    <details class="menu-category menu-category--mains">
+                    <details class="menu-category menu-category--mains" open>
                         <summary>
                             <span class="category-name">Main courses</span>
-                            <span class="category-hint">Seasonal favorites and classics</span>
+                            <span class="category-hint">Seasonal favourites and classics</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Roast chicken</span><span>Herb-roasted chicken with seasonal vegetables</span><span class="dish-price">KSh 1,550</span></li>
-                            <li><span>Grilled salmon</span><span>Served with lemon and your choice of sides</span><span class="dish-price">KSh 2,300</span></li>
-                            <li><span>Garden pasta</span><span>Pasta tossed with vegetables and fresh herbs</span><span class="dish-price">KSh 1,350</span></li>
-                            <li><span>Vegetable risotto</span><span>Creamy rice with seasonal vegetables</span><span class="dish-price">KSh 1,450</span></li>
+                            <li><img class="dish-image" src="images/roast-chicken.jpg" alt="Herb-roasted chicken with vegetables and potatoes" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Roast chicken</span><span class="dish-description">Herb-roasted chicken with seasonal vegetables</span><span class="dish-price">KSh 1,550</span></li>
+                            <li><img class="dish-image" src="images/grilled-salmon.jpg" alt="A grilled salmon fillet with seared grill marks" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Grilled salmon</span><span class="dish-description">Served with lemon and your choice of sides</span><span class="dish-price">KSh 2,300</span></li>
+                            <li><img class="dish-image" src="images/garden-pasta.jpg" alt="Fusilli pasta tossed with tomato sauce and vegetables" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Garden pasta</span><span class="dish-description">Pasta tossed with vegetables and fresh herbs</span><span class="dish-price">KSh 1,350</span></li>
+                            <li><img class="dish-image" src="images/vegetable-risotto.jpg" alt="Creamy vegetable risotto topped with fresh herbs" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Vegetable risotto</span><span class="dish-description">Creamy rice with seasonal vegetables</span><span class="dish-price">KSh 1,450</span></li>
                         </ul>
                     </details>
                 </li>
                 <li>
-                    <details class="menu-category menu-category--desserts">
+                    <details class="menu-category menu-category--desserts" open>
                         <summary>
                             <span class="category-name">Desserts</span>
                             <span class="category-hint">A sweet finish to your meal</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Chocolate cake</span><span>Rich chocolate cake, served by the slice</span><span class="dish-price">KSh 650</span></li>
-                            <li><span>Classic cheesecake</span><span>Creamy cheesecake with a crumb crust</span><span class="dish-price">KSh 700</span></li>
-                            <li><span>Seasonal fruit plate</span><span>A fresh selection of seasonal fruit</span><span class="dish-price">KSh 550</span></li>
-                            <li><span>Ice cream</span><span>Ask about today's available flavors</span><span class="dish-price">KSh 450</span></li>
+                            <li><img class="dish-image" src="images/chocolate-cake.jpg" alt="Rich chocolate cake slices layered with chocolate cream" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Chocolate cake</span><span class="dish-description">Rich chocolate cake, served by the slice</span><span class="dish-price">KSh 650</span></li>
+                            <li><img class="dish-image" src="images/cheesecake.jpg" alt="Creamy cheesecake served with berries and fruit sauce" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Classic cheesecake</span><span class="dish-description">Creamy cheesecake with a crumb crust</span><span class="dish-price">KSh 700</span></li>
+                            <li><img class="dish-image" src="images/fruit-plate.jpg" alt="A colorful seasonal fruit platter with melon, grapes, and citrus" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Seasonal fruit plate</span><span class="dish-description">A fresh selection of seasonal fruit</span><span class="dish-price">KSh 550</span></li>
+                            <li><img class="dish-image" src="images/ice-cream.jpg" alt="Scoops of ice cream with chocolate and cookie toppings" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Ice cream</span><span class="dish-description">Ask about today's available flavours</span><span class="dish-price">KSh 450</span></li>
                         </ul>
                     </details>
                 </li>
                 <li>
-                    <details class="menu-category menu-category--beverages">
+                    <details class="menu-category menu-category--beverages" open>
                         <summary>
                             <span class="category-name">Beverages</span>
                             <span class="category-hint">Drinks to complement every dish</span>
                         </summary>
                         <ul class="dish-list">
-                            <li><span>Fresh lemonade</span><span>House lemonade served chilled</span><span class="dish-price">KSh 400</span></li>
-                            <li><span>Still or sparkling water</span><span>Choose your preferred water</span><span class="dish-price">KSh 300</span></li>
-                            <li><span>Coffee and tea</span><span>A selection of hot drinks</span><span class="dish-price">KSh 350</span></li>
-                            <li><span>Soft drinks</span><span>Ask your server for available options</span><span class="dish-price">KSh 300</span></li>
+                            <li><img class="dish-image" src="images/lemonade.jpg" alt="Chilled lemonade with fresh lemon and mint" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Fresh lemonade</span><span class="dish-description">House lemonade served chilled</span><span class="dish-price">KSh 400</span></li>
+                            <li><img class="dish-image" src="images/water.jpg" alt="A glass of sparkling water with fine bubbles" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Still or sparkling water</span><span class="dish-description">Choose your preferred water</span><span class="dish-price">KSh 300</span></li>
+                            <li><img class="dish-image" src="images/coffee-tea.jpg" alt="Two warm drinks served in ceramic cups" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Coffee and tea</span><span class="dish-description">A selection of hot drinks</span><span class="dish-price">KSh 350</span></li>
+                            <li><img class="dish-image" src="images/soft-drinks-option.jpg" alt="A chilled soft drink served over ice" width="720" height="540" loading="lazy" decoding="async"><span class="dish-name">Soft drinks</span><span class="dish-description">Ask your server for available options</span><span class="dish-price">KSh 300</span></li>
                         </ul>
                     </details>
                 </li>
@@ -132,24 +128,28 @@
             <p>Discover our chef's special creations, prepared with fresh ingredients and inspired by the season.</p>
             <div class="specials-grid" aria-label="Chef special cuisines">
                 <article class="special-card">
+                    <img class="special-image" src="images/mushroom-risotto.jpg" alt="Mushroom risotto garnished with fresh herbs" width="720" height="540" loading="lazy" decoding="async">
                     <span class="special-cuisine">Italian</span>
                     <h3>Truffle Mushroom Risotto</h3>
                     <p>Creamy arborio rice with wild mushrooms, parmesan, and truffle oil.</p>
                     <span class="special-price">Sample: KSh 1,850</span>
                 </article>
                 <article class="special-card">
+                    <img class="special-image" src="images/teriyaki-salmon.jpg" alt="Glazed salmon with greens and sesame seeds" width="720" height="540" loading="lazy" decoding="async">
                     <span class="special-cuisine">Japanese</span>
                     <h3>Teriyaki Salmon Bowl</h3>
                     <p>Grilled salmon over jasmine rice with sesame greens and citrus glaze.</p>
                     <span class="special-price">Sample: KSh 2,300</span>
                 </article>
                 <article class="special-card">
+                    <img class="special-image" src="images/herb-chicken.jpg" alt="Grilled herb chicken served with rice" width="720" height="540" loading="lazy" decoding="async">
                     <span class="special-cuisine">Mediterranean</span>
                     <h3>Herb Chicken Skillet</h3>
                     <p>Charred chicken with olives, tomatoes, lemon, and fresh rosemary.</p>
                     <span class="special-price">Sample: KSh 1,750</span>
                 </article>
                 <article class="special-card">
+                    <img class="special-image" src="images/nyama-choma.jpg" alt="Kenyan-style meat skewers grilling over charcoal" width="720" height="540" loading="lazy" decoding="async">
                     <span class="special-cuisine">Kenyan</span>
                     <h3>Nyama Choma Platter</h3>
                     <p>Grilled meats, ugali, kachumbari, and a rich house sauce.</p>
@@ -187,7 +187,7 @@
             <p class="eyebrow">We saved you a seat</p>
             <h2>Make a Reservation</h2>
             <p class="form-note">Send your reservation request directly to the restaurant using our online form.</p>
-           <form class="response-form" action="https://formspree.io/f/mwllnneq" method="post">
+            <form class="reservation-form" action="https://formspree.io/f/mwllnneq" method="post">
                 <input type="hidden" name="_subject" value="New restaurant reservation">
                 <div class="form-field">
                     <label for="name">Name</label>
@@ -199,7 +199,7 @@
                 </div>
                 <div class="form-field">
                     <label for="date">Date</label>
-                   <input type="date" id="date" name="date" required min="">
+                    <input type="date" id="date" name="date" required>
                 </div>
                 <div class="form-field">
                     <label for="time">Time</label>
@@ -207,29 +207,11 @@
                 </div>
                 <div class="form-field">
                     <label for="guests">Number of guests</label>
-                    <input
-    type="number"
-    id="guests"
-    name="guests"
-    min="1"
-    max="20"
-    value="2"
-    inputmode="numeric"
-    required
->
+                    <input type="number" id="guests" name="guests" min="1" value="2" required>
                 </div>
                 <div class="form-field">
                     <label for="phone-number">Phone Number</label>
-                  <input
-    type="tel"
-    id="phone-number"
-    name="phone"
-    autocomplete="tel"
-    inputmode="tel"
-    pattern="[0-9+() -]{7,20}"
-    required
-    placeholder="+254 790 862 416"
->
+                    <input type="tel" id="phone-number" name="phone-number" autocomplete="tel" required placeholder="0780276514">
                 </div>
                 <fieldset class="table-options form-field--full">
                     <legend>Choose your table</legend>
@@ -263,12 +245,12 @@
             <h2>Find Us</h2>
             <div class="visit-grid">
                 <article class="visit-card">
-                    <h3>Address </h3>
+                    <h3>Address</h3>
                     <address>123 Moi Avenue, Nairobi, Kenya</address>
                     <a href="https://www.google.com/maps/search/?api=1&amp;query=123+Moi+Avenue%2C+Nairobi%2C+Kenya" target="_blank" rel="noopener noreferrer">Directions to address</a>
                 </article>
                 <article class="visit-card">
-                    <h3>Opening hours </h3>
+                    <h3>Opening hours</h3>
                     <dl class="hours-list">
                         <div><dt>Monday-Friday</dt><dd>9:00 AM-9:00 PM</dd></div>
                         <div><dt>Saturday-Sunday</dt><dd>10:00 AM-10:00 PM</dd></div>
@@ -346,7 +328,7 @@
                     <p>Complete the reservation form with your contact details, preferred date and time, party size, and table option.</p>
                 </details>
                 <details>
-                    <summary>What are the table options and prices?</summary>
+                    <summary>Can I request a particular table option?</summary>
                     <p>The form currently lists Normal at KSh 1,000, Classic at KSh 2,500, and VIP at KSh 3,500. Please confirm the final price with the restaurant when arranging your visit.</p>
                 </details>
                 <details>
